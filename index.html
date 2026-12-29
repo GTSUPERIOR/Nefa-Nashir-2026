@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Pengaturan karakter, viewport responsif, dan judul halaman -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nefa & Nashir 2026</title>
+
+  <!-- Memuat font Google: Playfair Display (judul serif) & Plus Jakarta Sans (teks isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Variabel palet warna hangat & hidup (Tema Warm Rose & Sunset Coral) */
+    :root {
+      --bg: #FFF6F2;
+      --surface: #FFFFFF;
+      --text: #26171C;
+      --muted: #7C5E65;
+      --border: #F5D0D6;
+      --accent: #D9465F;
+      --accent-dark: #B91C3C;
+      --accent-soft: #FFE4E9;
+      --accent-gradient: linear-gradient(135deg, #E11D48 0%, #F26A4B 100%);
+      --card-shadow: 0 12px 32px rgba(217, 70, 95, 0.08);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Reset margin & padding bawaan browser agar tata letak konsisten */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Efek gulir halaman halus saat tombol navigasi diklik */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Gaya dasar tubuh halaman dengan pancaran gradasi hangat */
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 4%, #FFE0E7 0%, transparent 38%),
+        radial-gradient(circle at 88% 14%, #FFE8D6 0%, transparent 40%);
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Memastikan semua gambar dan video mengisi bingkai dengan proporsi rapi */
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Pembungkus utama konten agar terpusat dan tidak terlalu melebar */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Bagian pembuka (Hero Section) */
+    .hero {
+      text-align: center;
+      padding: 72px 20px 48px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .subtitle {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .hero p b {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Kartu penghitung waktu bersama (Hari, Jam, Menit, Detik) */
+    .counter-section {
+      padding: 0 20px 64px;
+    }
+
+    .counter-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .counter-caption {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: linear-gradient(180deg, #FFF5F7 0%, #FFECE6 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 8px;
+    }
+
+    .metric-value {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--accent-dark);
+    }
+
+    .metric-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Bilah navigasi bulan menempel di atas layar (Sticky Navbar) */
+    .month-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(255, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .month-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .month-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border-color: var(--border);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-gradient);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+
+    /* Tata letak setiap bab bulan & animasi kemunculan (Scroll Reveal) */
+    .months-wrapper {
+      padding: 20px 0 72px;
+    }
+
+    .month-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 56px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    /* Kelas aktif saat bagian bulan memasuki layar */
+    .month-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Menyembunyikan bulan yang tidak dipilih saat filter aktif */
+    .month-section.is-hidden {
+      display: none;
+    }
+
+    .month-section:last-child {
+      border-bottom: none;
+    }
+
+    /* Header tiap bulan (Judul bab di kiri, tanggal & cerita singkat di kanan) */
+    .month-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 48px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .month-index {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .month-title {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .month-meta {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C2593F;
+      margin-bottom: 8px;
+    }
+
+    .month-desc {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #4A3339;
+    }
+
+    /* Grid galeri foto per bulan: 1 kartu utama di kiri sejajar dengan 3 kartu bertumpuk di kanan */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* Tumpukan 3 kartu di kolom kanan dengan tinggi sama rata */
+    .photo-stack {
+      display: grid;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      box-shadow: 0 6px 20px rgba(38, 23, 28, 0.05);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .photo-card:hover {
+      border-color: #EEA3B0;
+      box-shadow: 0 14px 28px rgba(217, 70, 95, 0.14);
+    }
+
+    /* Kartu utama di kiri otomatis mengikuti tinggi 3 kartu kanan tanpa ikut melar */
+    .photo-card.primary {
+      height: 100%;
+      min-height: 0;
+    }
+
+    .photo-card.primary img,
+    .photo-card.primary video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    /* Proporsi masing-masing kartu pendamping di sisi kanan */
+    .photo-card.secondary {
+      aspect-ratio: 16 / 10;
+      height: 100%;
+    }
+
+    .photo-card img,
+    .photo-card video {
+      transition: transform 0.6s ease;
+    }
+
+    .photo-card:hover img,
+    .photo-card:hover video {
+      transform: scale(1.04);
+    }
+
+    .photo-label {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 2;
+      background-color: rgba(255, 250, 250, 0.94);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(38, 23, 28, 0.08);
+    }
+
+    /* Halaman / Bab Penutup: Surat Kata Terakhir di Tahun 2026 */
+    .closing-letter {
+      max-width: 740px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F5 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 24px;
+      padding: 52px 48px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .closing-header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .closing-title {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      font-weight: 400;
+      line-height: 1.18;
+      margin-top: 8px;
+      color: var(--text);
+    }
+
+    .closing-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .closing-body {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 15.5px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: #3B252B;
+    }
+
+    .closing-signoff {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .closing-date {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .closing-author {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-style: italic;
+      color: var(--accent-dark);
+    }
+
+    /* Jendela Pop-up Lightbox untuk melihat foto/video ukuran penuh dan ceritanya */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(38, 23, 28, 0.82);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      background-color: var(--surface);
+      border-radius: 20px;
+      max-width: 860px;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--accent);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .lightbox-media {
+      background-color: #FFF5F7;
+      max-height: 75vh;
+    }
+
+    #lightbox-video {
+      display: none;
+      background-color: #000000;
+      object-fit: contain;
+    }
+
+    .lightbox-body {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .lightbox-month {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .lightbox-title {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.22;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .lightbox-caption {
+      font-size: 14px;
+      font-weight: 400;
+      color: #4A3339;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lb-nav-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lb-nav-btn:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: #EEA3B0;
+    }
+
+    .lb-counter {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Tombol mengambang untuk kembali ke bagian paling atas */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-gradient);
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.28);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Bagian penutup halaman (Footer) */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: #FFF0EC;
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Penyesuaian tampilan responsif untuk layar ponsel & tablet */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 52px 20px 36px;
+      }
+
+      .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .month-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-stack {
+        grid-template-rows: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card.primary,
+      .photo-card.secondary {
+        height: auto;
+        aspect-ratio: 4 / 3;
+      }
+
+      .photo-card.primary img,
+      .photo-card.primary video {
+        position: static;
+      }
+
+      .closing-letter {
+        padding: 32px 24px;
+      }
+
+      .lightbox-dialog {
+        grid-template-columns: 1fr;
+      }
+
+      .lightbox-media {
+        max-height: 44vh;
+      }
+
+      .lightbox-body {
+        padding: 22px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Utama: Judul dan deskripsi pembuka arsip kenangan -->
+  <header class="hero">
+    <p class="subtitle">ARSIP KENANGAN KITA</p>
+    <h1>Kilas Balik <em>12 Bulan</em></h1>
+    <p><b>Hai sayang!</b>, di sini ada <b>potongan-potongan</b> cerita kita pada tahun 2026 lihat sampai habis yah!</p>
+  </header>
+
+  <!-- Bagian Penghitung Waktu: Menghitung durasi kebersamaan sejak 08 Mei 2025 -->
+  <section class="counter-section" aria-label="Penghitung waktu bersama">
+    <div class="counter-card">
+      <p class="counter-caption">Berjalan bersama sejak 08 Mei 2025</p>
+      <div class="counter-grid">
+        <div class="metric-box">
+          <div class="metric-value" id="days">0</div>
+          <div class="metric-label">Hari</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value" id="hours">00</div>
+          <div class="metric-label">Jam</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value" id="minutes">00</div>
+          <div class="metric-label">Menit</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-value" id="seconds">00</div>
+          <div class="metric-label">Detik</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigasi Sticky 12 Bulan + Penutup -->
+  <nav class="month-nav" aria-label="Navigasi 12 bulan">
+    <div class="month-nav-inner">
+      <button type="button" class="nav-btn active" data-target="all">Semua</button>
+      <button type="button" class="nav-btn" data-target="januari">Jan</button>
+      <button type="button" class="nav-btn" data-target="februari">Feb</button>
+      <button type="button" class="nav-btn" data-target="maret">Mar</button>
+      <button type="button" class="nav-btn" data-target="april">Apr</button>
+      <button type="button" class="nav-btn" data-target="mei">Mei</button>
+      <button type="button" class="nav-btn" data-target="juni">Jun</button>
+      <button type="button" class="nav-btn" data-target="juli">Jul</button>
+      <button type="button" class="nav-btn" data-target="agustus">Agu</button>
+      <button type="button" class="nav-btn" data-target="september">Sep</button>
+      <button type="button" class="nav-btn" data-target="oktober">Okt</button>
+      <button type="button" class="nav-btn" data-target="november">Nov</button>
+      <button type="button" class="nav-btn" data-target="desember">Des</button>
+      <button type="button" class="nav-btn" data-target="penutup">Penutup</button>
+    </div>
+  </nav>
+
+  <!-- Konten Utama: Daftar 12 bab bulanan + Halaman Kata Terakhir 2026 -->
+  <main class="container months-wrapper">
+
+    <!-- Bab 01: Januari -->
+    <section id="januari" class="month-section" data-month-label="01 — Januari">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Januari</p>
+          <h2 class="month-title">Lembaran Pertama di Awal Tahun</h2>
+        </div>
+        <div>
+          <p class="month-meta">Januari &bull; SMA &bull; Foto Angkatan</p>
+          <p class="month-desc">Januari bulan paling menyenangkan tetapi juga terdapat kesedihan di dalam nya.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Masa SMA terasa jauh lebih seru karena ada kamu yang selalu jadi teman bertukar cerita, bercanda, dan saling menguatkan di setiap langkah.">
+          <img src="Januari_3.jpg" alt="Kopi Pagi Pertama" loading="lazy" />
+          <figcaption class="photo-label">Foto Angkatan</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Di tengah keramaian dan suasana malam yang dingin, pelukan hangat ini selalu jadi tempat pulang paling menenangkan.">
+            <img src="januari_2.jpg" alt="Jalan Pagi di Taman" loading="lazy" />
+            <figcaption class="photo-label">Foto Angkatan</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Gaya boleh sangar dan saling membelakangi, tapi senyum dan ekspresi tengilnya tidak pernah bisa bohong soal betapa nyamannya kita saat bersama.">
+            <img src="januari_1.jpg" alt="Catatan Rencana Kita" loading="lazy" />
+            <figcaption class="photo-label">Foto Ekskul</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Tidak perlu tempat mewah atau pose yang sempurna cukup duduk berdua sambil memasang wajah konyol saja sudah cukup untuk bikin hari terasa lengkap.">
+            <img src="januari_4.jpg" alt="Sudut Favorit Pagi" loading="lazy" />
+            <figcaption class="photo-label">Nongki</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 02: Februari -->
+    <section id="februari" class="month-section" data-month-label="02 — Februari">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Februari</p>
+          <h2 class="month-title">Senyuman Hangat &amp; Momen Manis Bersama</h2>
+        </div>
+        <div>
+          <p class="month-meta">Februari &bull; Senyuman &bull; Keakraban</p>
+          <p class="month-desc">Bulan ini dipenuhi tawa dan momen manis tak terlupakan—dari kejutan bunga, keseruan uprak bersama, hingga candaan spontan di setiap kencan. Setiap senyuman dan kedekatan kita selalu menghangatkan hari-hari di bulan Februari.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Bunga mawar merah dan putihnya memang cantik, tapi senyum di balik buket ini jauh lebih manis dan bikin bulan Februari terasa makin hangat.">
+          <img src="februari_1.jpg" alt="Makan Malam Februari" loading="lazy" />
+          <figcaption class="photo-label">Valentine</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Kompak memakai nuansa merah marun di hari spesial terlihat anggun sekaligus gagah, lengkap dengan senyum dan ekspresi gemas yang selalu bikin jatuh hati berkali-kali.">
+            <img src="februari_2.jpg" alt="Buket Bunga Kecil" loading="lazy" />
+            <figcaption class="photo-label">Uprak Jawa</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Di balik setiap selfie manis, selalu ada satu orang di belakang yang siap meramaikan suasana dengan ekspresi paling kocak.">
+            <img src="februari_3.jpg" alt="Menunggu Hujan Reda" loading="lazy" />
+            <figcaption class="photo-label">Coopers Date</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Katanya saling menjewer telinga itu tanda sayang tapi kalau sambil tertawa selebar ini, yang ada malah makin betah berlama-lama di dalam photobooth.">
+            <img src="februari_4.jpg" alt="Cokelat Manis Malam" loading="lazy" />
+            <figcaption class="photo-label">Coopers Date</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 03: Maret -->
+    <section id="maret" class="month-section" data-month-label="03 — Maret">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Maret</p>
+          <h2 class="month-title">Ngopi, Ujian, &amp; Kencan Santai</h2>
+        </div>
+        <div>
+          <p class="month-meta">Maret &bull; Kopi &bull; Cerita Kita</p>
+          <p class="month-desc">Bulan Maret berjalan dengan ritme yang pas mulai dari senyum manis di sela-sela ngopi bareng, momen lelah menghadapi UAS, hingga waktu santai saat night date dan nonton bersama. Sederhana, tapi selalu terasa menyenangkan saat dijalani berdua.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Sejauh apa pun langkah atau arah jalurnya, menyandarkan kepala sebentar di bahu yang tepat selalu cukup untuk mengisi ulang energi dan mengembalikan senyum paling tulus.">
+          <img src="maret_1.jpg" alt="Sudut Toko Buku" loading="lazy" />
+          <figcaption class="photo-label">Kopken</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Lelah dan mengantuk di tengah ujian pun terasa jauh lebih ringan kalau dijalani berdua bahkan pose menopang dagu saja bisa kompak tanpa janjian.">
+            <img src="maret_2.jpg" alt="Sore di Galeri" loading="lazy" />
+            <figcaption class="photo-label">UAS</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Momen paling sederhana seperti berbagi cerita sambil menyeruput minuman dingin di malam hari, tapi rasanya selalu istimewa karena ada tangan yang setia menemani di samping.">
+            <img src="maret_3.jpg" alt="Latte & Cerita Buku" loading="lazy" />
+            <figcaption class="photo-label">Night Date</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Satu dengan ekspresi bibir manyun yang menggemaskan, satu lagi dengan senyum penuh kebahagiaan perpaduan paling pas yang selalu bikin hari-hari terasa manis.">
+            <img src="maret_4.jpg" alt="Halaman Favorit" loading="lazy" />
+            <figcaption class="photo-label">Netflix Date</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 04: April -->
+    <section id="april" class="month-section" data-month-label="04 — April">
+      <div class="month-header">
+        <div>
+          <p class="month-index">April</p>
+          <h2 class="month-title">Candaan, Sepulang Sekolah &amp; Kopken</h2>
+        </div>
+        <div>
+          <p class="month-meta">April &bull; Candaan &bull; Sepulang sekolah</p>
+          <p class="month-desc">Bulan April diwarnai momen-momen usil dan hangat mulai dari aksi prank yang bikin senyum-senyum sendiri, kebersamaan singkat sepulang sekolah, hingga waktu santai sambil ngopi bareng. Hal-hal sederhana yang selalu bikin hari terasa lebih ringan.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <!-- Video Utama (Sisi Kiri) -->
+        <figure class="photo-card primary" data-caption="Pura-pura bikin klarifikasi serius soal nggak pernah ketemu lagi, padahal ujung-ujungnya malah susah nahan ketawa bareng drama kecil yang manis karena kenyataannya kita tetap selalu ada untuk satu sama lain.">
+          <video src="april_1.mp4" autoplay loop muted playsinline></video>
+          <figcaption class="photo-label">Prank</figcaption>
+        </figure>
+
+        <!-- Tumpukan Foto Sisi Kanan -->
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Satu lagi semangat menjulurkan lidah dengan ekspresi jail, satunya lagi memasang wajah datar pasrah kombinasi paling pas yang selalu sukses bikin suasana jadi cair.">
+            <img src="april_2.jpg" alt="Pemandangan Bukit" loading="lazy" />
+            <figcaption class="photo-label">Kopken</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Teriknya sinar matahari di luar ruangan sama sekali tidak mengurangi manisnya momen berdua; senyum tipis di samping tatapan tajam ini tetap jadi favorit untuk dikenang.">
+            <img src="april_3.jpg" alt="Langit Senja Pulang" loading="lazy" />
+            <figcaption class="photo-label">After School</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Rebahan sambil menyandarkan kepala dan tertawa lepas sampai hidung berkerut kebahagiaan sederhana seperti ini yang selalu bikin rindu untuk diulang berkali-kali.">
+            <img src="april_4.jpg" alt="Kabut Pagi Hijau" loading="lazy" />
+            <figcaption class="photo-label">Kopken</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 05: Mei -->
+    <section id="mei" class="month-section" data-month-label="05 — Mei">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Mei</p>
+          <h2 class="month-title">Akhir Masa Sekolah &amp; Perayaan Spesial</h2>
+        </div>
+        <div>
+          <p class="month-meta">Mei &bull; Hari Spesial &bull; Perayaan</p>
+          <p class="month-desc">Bulan Mei penuh perayaan berharga, hari terakhir sekolah yang berkesan dengan buket bunga, serunya berboncengan di tanggal spesial 08 Mei, merayakan ulang tahun sekaligus anniversary pertama, hingga kencan santai di mal. Setiap cerita terekam manis.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <!-- Foto Utama (Sisi Kiri) -->
+        <figure class="photo-card primary" data-caption="Senyum paling cerah di momen kelulusan—hadiah buket bunga cantik ini jadi saksi manis berakhirnya masa putih abu-abu dan dimulainya lembaran baru kita bersama.">
+          <img src="mei_1.jpg" alt="Senja di Tepi Pantai" loading="lazy" />
+          <figcaption class="photo-label">Lastday at School</figcaption>
+        </figure>
+
+        <!-- Tumpukan Sisi Kanan -->
+        <div class="photo-stack">
+          <!-- Video 1 (Kartu Pertama Sisi Kanan) -->
+          <figure class="photo-card secondary" data-caption="Siapa sangka perjalanan motoran tanpa arah tujuan di tanggal 8 Mei pukul 16.46 justru menjadi titik awal kita resmi berjalan bersama—sebuah momen spontan di tengah jalan yang akhirnya berlabuh di satu jawaban pasti: Iya, aku mau">
+            <video src="mei_2.mp4" autoplay loop muted playsinline></video>
+            <figcaption class="photo-label">08 Mei 2025</figcaption>
+          </figure>
+
+          <!-- Video 2 (Kartu Kedua Sisi Kanan) -->
+          <figure class="photo-card secondary" data-caption="Satu tahun penuh tawa, rintangan, dan perjuangan akhirnya terlewati; lewat rekaman larut malam yang penuh rasa syukur ini, terselip doa terbaik untuk hari ulang tahunmu, mimpi-mimpimu menuju kampus impian, serta harapan agar kita terus kuat melangkah bersama selamanya.">
+            <video src="mei_3.mp4" autoplay loop muted playsinline></video>
+            <figcaption class="photo-label">Birthday &amp; 1st Anniv</figcaption>
+          </figure>
+
+          <!-- Foto 3 (Kartu Ketiga Sisi Kanan) -->
+          <figure class="photo-card secondary" data-caption="Tidak perlu pose yang kaku—cukup senyum tipis, tangan di rambut, dan kebersamaan yang santai sudah cukup membuat setiap akhir pekan terasa istimewa.">
+            <img src="mei_4.jpg" alt="Jejak Pasir Sore" loading="lazy" />
+            <figcaption class="photo-label">Mall Dating</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 06: Juni -->
+    <section id="juni" class="month-section" data-month-label="06 — Juni">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Juni</p>
+          <h2 class="month-title">Kencan &amp; Gantungan Kembar</h2>
+        </div>
+        <div>
+          <p class="month-meta">Juni &bull; Kopi &bull; Momen Kembar</p>
+          <p class="month-desc">Bulan Juni diisi momen-momen sederhana yang hangat mulai dari pose konyol saat ngopi bareng, tawa lepas di setiap kencan, hingga punya couple key lucu sebagai penanda kebersamaan kita. Hal kecil yang selalu bikin senang setiap kali diingat.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Tidak perlu jaim saat bersama kompak, memasang wajah gemas seperti ini justru selalu jadi cara paling ampuh untuk mencairkan suasana.">
+          <img src="juni_1.jpg" alt="Makan Siang Akhir Pekan" loading="lazy" />
+          <figcaption class="photo-label">Kopken</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Langkah kaki santai menyusuri jembatan penyeberangan di tengah teriknya kota; ramainya lalu lintas di bawah sana seakan tidak berarti karena fokusnya hanya pada tawa dan cerita kita berdua.">
+            <video src="juni_2.mp4" autoplay loop muted playsinline></video>
+            <figcaption class="photo-label">Dating</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Wajah boleh terlihat datar dan sok serius, tapi cubitan kecil di pipi dan juluran lidah jahil di sampingnya tetap sukses bikin momen ini terasa penuh kasih sayang.">
+            <img src="juni_3.jpeg" alt="Kue Penutup Hari" loading="lazy" />
+            <figcaption class="photo-label">Kopken</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Dua kunci motor dengan gantungan lebah kembar yang sama, hal kecil yang sederhana, tapi selalu mengingatkan bahwa ke mana pun pergi, hati kita tetap saling terhubung.">
+            <img src="juni_4.jpg" alt="Segar Siang Hari" loading="lazy" />
+            <figcaption class="photo-label">Couple Key</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 07: Juli -->
+    <section id="juli" class="month-section" data-month-label="07 — Juli">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Juli</p>
+          <h2 class="month-title">Ekspresi Lucu, Kopi &amp; Photobooth</h2>
+        </div>
+        <div>
+          <p class="month-meta">Juli &bull; Kopi &bull; Photobooth</p>
+          <p class="month-desc">Bulan Juli penuh dengan gaya konyol dan tawa lepas, mulai dari berulang kali ngopi bareng sambil pasang ekspresi lucu, hingga mengabadikan keseruan di dalam photobooth. Momen sederhana yang selalu berhasil bikin suasana jadi ceria.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Satu memasang pose mikir serius, satunya lagi malah kaget memegang pipi perbedaan ekspresi yang kontras tapi justru selalu berhasil bikin ketawa bareng.">
+          <img src="juli_1.jpg" alt="Piknik Akhir Pekan" loading="lazy" />
+          <figcaption class="photo-label">Kopken</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Kalau sudah ketemu kamera, rasanya susah sekali untuk memasang wajah biasa saja pasti ada saja tingkah gemas dan ekspresi kocak yang bikin momen sederhana jadi tak terlupakan.">
+            <img src="juli_2.jpg" alt="Jalan Setapak Hijau" loading="lazy" />
+            <figcaption class="photo-label">Kopken</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Empat kotak kecil yang merekam serunya kita bergaya pakai topi kucing lucu bukti kalau kebahagiaan sesederhana masuk ke bilik photobooth pun selalu terasa spesial saat dijalani berdua.">
+            <img src="juli_3.jpg" alt="Malam Akustik" loading="lazy" />
+            <figcaption class="photo-label">Photobooth</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Entah bagaimana caranya, pelukan dari belakang ini selalu terasa seperti rumah paling nyaman tempat semua rasa lelah hilang dan terganti dengan tawa.">
+            <img src="juli_4.jpg" alt="Bekal Piknik Kita" loading="lazy" />
+            <figcaption class="photo-label">Kopken</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 08: Agustus -->
+    <section id="agustus" class="month-section" data-month-label="08 — Agustus">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Agustus</p>
+          <h2 class="month-title">Kembar, Nugas &amp; Cerita Malam</h2>
+        </div>
+        <div>
+          <p class="month-meta">Agustus &bull; Kebersamaan &bull; Cerita Kita</p>
+          <p class="month-desc">Bulan Agustus diisi kebersamaan yang seru dan kompak mulai dari tampil serasi dengan nuansa pink dan putih saat jalan malam, menemani satu sama lain saat homework date, hingga momen santai sambil ngopi bareng. Setiap aktivitas terasa lebih menyenangkan saat dijalani berdua.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Sepulang menonton pertandingan basket, kami menyempatkan waktu santai di depan kedai kopi dengan outfit bernuansa pink yang serasi lengkap dengan rangkulan hangat dan tawa renyah yang bikin sore itu terasa makin manis.">
+          <img src="agustus_1.jpg" alt="Lampu Kota Malam Hari" loading="lazy" />
+          <figcaption class="photo-label">Pink Couple</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Masih terbawa serunya euforia pertandingan basket hingga malam tiba; berbalut pakaian senada berwarna putih, rangkulan erat dan ekspresi gemas ini jadi penutup hari yang paling hangat.">
+            <img src="agustus_2.jpg" alt="Suasana Malam Minggu" loading="lazy" />
+            <figcaption class="photo-label">White Night</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Produktif bareng di kedai kopi sambil memamerkan hasil catatan dan baris kode di layar laptop tugas seberat apa pun terasa jauh lebih ringan kalau dijalani sambil bercanda dan menjulurkan lidah seperti ini">
+            <img src="agustus_3.jpg" alt="Lagu Sepanjang Jalan" loading="lazy" />
+            <figcaption class="photo-label">Homework Date</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Momen santai di Kopi Kenangan dengan gaya tengil andalan yang selalu berhasil mencairkan suasana; tidak perlu jaim, karena kebahagiaan paling jujur justru muncul saat kita bisa jadi diri sendiri.">
+            <img src="agustus_4.jpg" alt="Jajanan Malam Kita" loading="lazy" />
+            <figcaption class="photo-label">Kopken</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 09: September -->
+    <section id="september" class="month-section" data-month-label="09 — September">
+      <div class="month-header">
+        <div>
+          <p class="month-index">September</p>
+          <h2 class="month-title">Motoran Santai, Nugas &amp; Kencan Berdua</h2>
+        </div>
+        <div>
+          <p class="month-meta">September &bull; Motoran &bull; Kebersamaan</p>
+          <p class="month-desc">Bulan September diisi momen-momen sederhana yang selalu berkesan—mulai dari serunya riding date keliling jalanan, saling menemani saat sibuk nugas, hingga ekspresi lucu dan manis di setiap kencan. Selalu ada cara untuk bikin hari terasa lebih hangat saat dijalani berdua.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Menyusuri jalanan kota di bawah hangatnya cahaya matahari sore sambil berbincang santai, sesekali melempar senyum dan ekspresi melet ke arah kamera—perjalanan motoran sederhana yang selalu terasa menyenangkan karena ditemani orang yang tepat.">
+          <video src="september_4.mp4" autoplay loop muted playsinline></video>
+          <figcaption class="photo-label">Riding Date</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Lagi serius menulis catatan sampai tidak sadar ada tangan jail yang iseng mencubit pipi dari samping gangguan paling manis yang justru selalu sukses bikin rasa lelah langsung hilang.">
+            <img src="september_1.jpg" alt="Catatan Kecil di Meja" loading="lazy" />
+            <figcaption class="photo-label">Nugas</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Niatnya mau foto berdua dengan tenang, tapi ujung-ujungnya malah lomba pasang ekspresi paling kaget dan kocak di depan kamera.">
+            <img src="september_2.jpg" alt="Istirahat Sejenak" loading="lazy" />
+            <figcaption class="photo-label">Dating</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Tanpa perlu banyak gaya, senyum tipis dan tatapan santai di antara jeda aktivitas ini sudah cukup menggambarkan betapa nyamannya waktu yang dihabiskan berdua.">
+            <img src="september_3.jpg" alt="Pengisi Energi Sore" loading="lazy" />
+            <figcaption class="photo-label">Dating</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 10: Oktober -->
+    <section id="oktober" class="month-section" data-month-label="10 — Oktober">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Oktober</p>
+          <h2 class="month-title">Parade Kampus, Kemenangan &amp; Kencan Seru</h2>
+        </div>
+        <div>
+          <p class="month-meta">Oktober &bull; Kemenangan &bull; Kemesraan</p>
+          <p class="month-desc">Bulan Oktober penuh euforia dan tawa mulai dari kebersamaan hangat setelah parade kampus, merayakan momen kemenangan di lapangan basket, hingga pose-pose konyol dan ceria di setiap kencan. Selalu seru merayakan setiap pencapaian dan hari biasa bersama.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Di tengah riuhnya acara kampus, ada dua pasang mata yang diam-diam saling mencuri pandang dan melempar senyum penuh arti—seolah dunia sekitar sedang berhenti sejenak hanya untuk kita berdua.">
+          <img src="oktober_1.jpg" alt="Jejak Hujan di Kaca" loading="lazy" />
+          <figcaption class="photo-label">After Parade</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Sepulang bertanding di lapangan malam hari, kehadiranmu dengan senyum hangat di sisi lapangan selalu jadi penyemangat terbaik dan kemenangan paling manis.">
+            <img src="oktober_2.jpg" alt="Film Malam Minggu" loading="lazy" />
+            <figcaption class="photo-label">After Winning</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Sepulang nonton, langkah kaki berlanjut menyusuri jembatan penyeberangan sambil membuat vlog kecil menuju McD demi agenda nugas ala mahasiswa padahal isinya lebih banyak bercanda, melet-melet jail, dan tertawa bareng daripada mengerjakan tugasnya.">
+            <video src="oktober_4.mp4" autoplay loop muted playsinline></video>
+            <figcaption class="photo-label">Dating</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Kalau sudah ketemu cermin besar, ada saja tingkah random dan kompak yang muncul berpose ala burung bangau sambil memasang wajah kocak seperti ini selalu sukses bikin ketawa lepas.">
+            <img src="oktober_3.jpg" alt="Satu Payung Berdua" loading="lazy" />
+            <figcaption class="photo-label">Dating</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 11: November -->
+    <section id="november" class="month-section" data-month-label="11 — November">
+      <div class="month-header">
+        <div>
+          <p class="month-index">November</p>
+          <h2 class="month-title">Perayaan, Main Game &amp; Foto Studio</h2>
+        </div>
+        <div>
+          <p class="month-meta">November &bull; Perayaan &bull; Kekompakkan</p>
+          <p class="month-desc">Bulan November dipenuhi momen spesial dan kekompakan—mulai dari merayakan hari ulang tahun dengan kue manis, serunya game date bareng, hingga tampil serasi memakai jersey basket dan jaket almamater di foto studio. Setiap momen terasa hangat dan penuh kebanggaan.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Kompak mengenakan pakaian putih di hari spesial kue manis bertuliskan Happy Birthday di meja ini jadi saksi bertambahnya usia dan doa-doa baik yang selalu kita panjatkan bersama.">
+          <img src="November_1.jpg" alt="Cahaya Sore Pepohonan" loading="lazy" />
+          <figcaption class="photo-label">My Birthday</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Obrolan santai sambil bermain tebak-tebakan warna, logo, hingga menyamakan gerakan penuh canda, saling ledek, dan tawa yang membuktikan betapa serunya chemistry kita berdua.">
+            <video src="November_2.mp4" autoplay loop muted playsinline></video>
+            <figcaption class="photo-label">Game Date</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Berdiri berdampingan dengan gaya cool di depan tirai merah satu tim dengan nomor punggung 08 dan 11 yang siap menghadapi segala tantangan bersama.">
+            <img src="November_3.JPG" alt="Lampu Hangat Sore" loading="lazy" />
+            <figcaption class="photo-label">Jersey Couple</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Mengenakan almamater kampus masing-masing dengan pelukan erat dari belakang dan senyum paling cerah berbeda almamater bukan penghalang, justru jadi bukti kita saling mendukung mimpi satu sama lain.">
+            <img src="November_4.JPG" alt="Potret Akhir Pekan" loading="lazy" />
+            <figcaption class="photo-label">Almet Couple</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bab 12: Desember -->
+    <section id="desember" class="month-section" data-month-label="12 — Desember">
+      <div class="month-header">
+        <div>
+          <p class="month-index">Desember</p>
+          <h2 class="month-title">Bioskop, Konser Musik &amp; Kopi Akhir Tahun</h2>
+        </div>
+        <div>
+          <p class="month-meta">Desember &bull; konser &bull; penutup tahun</p>
+          <p class="month-desc">Bulan Desember ditutup dengan keseruan yang tak terlupakan mulai dari senyum manis setelah nonton bioskop, riuhnya menikmati konser bersama, hingga ekspresi konyol saat ngopi santai di Kopken. Penutup tahun yang penuh tawa, musik, dan kehangatan berdua.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card primary" data-caption="Lampu teater boleh meredup dan filmnya sudah usai, tapi senyum lebar dan ekspresi melet gemas ini jadi bukti kalau cerita paling seru justru dimulai saat kita berdua bersama.">
+          <img src="desember_1.jpg" alt="Cahaya Hangat Desember" loading="lazy" />
+          <figcaption class="photo-label">After Movie</figcaption>
+        </figure>
+        <div class="photo-stack">
+          <figure class="photo-card secondary" data-caption="Di tengah ramainya kerumunan penonton setelah konser selesai, rangkulan hangat dan ekspresi konyol di samping senyum manismu ini selalu berhasil bikin suasana terasa tenang dan istimewa.">
+            <img src="desember_2.jpg" alt="Bingkisan Akhir Tahun" loading="lazy" />
+            <figcaption class="photo-label">After Concert</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Nongkrong santai di Kopi Kenangan dengan ekspresi kaget yang kompak banget—tidak pernah kehabisan tingkah lucu yang bikin obrolan ringan terasa makin berkesan.">
+            <img src="desember_3.jpg" alt="Menyambut Tahun Baru" loading="lazy" />
+            <figcaption class="photo-label">Kopken</figcaption>
+          </figure>
+          <figure class="photo-card secondary" data-caption="Menikmati serunya malam konser dengan duduk berdampingan, tawa lepas, dan gaya peace andalan—momen sederhana penuh energi positif untuk menutup penghujung tahun bersama.">
+            <img src="desember_4.jpg" alt="Malam Penghujung Tahun" loading="lazy" />
+            <figcaption class="photo-label">Concert</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         HALAMAN PENUTUP: KATA TERAKHIR DI TAHUN 2026
+         ========================================================================= -->
+    <section id="penutup" class="month-section" data-month-label="Penutup — 2026">
+      <article class="closing-letter">
+        <div class="closing-header">
+          <p class="month-index">Last word for 2026</p>
+          <h2 class="closing-title">Untuk Kamu, di <em>AKHIR TAHUN </em>ini</h2>
+        </div>
+
+        <div class="closing-body">
+          <!-- Paragraf 1: Pembuka pesan -->
+          <p>
+            Hai sayang, nggak kerasa ya kita sudah sampai di penghujung tahun 2026. Kalau dilihat lagi dari awal sampai akhir tahun di atas, ternyata banyak banget fase besar yang sudah kita lewati bareng mulai dari masa-masa ujian dan perpisahan sekolah, merayakan satu tahun kebersamaan di bulan Mei, sampai akhirnya melangkah ke dunia kuliah dengan almamater masing-masing.
+          </p>
+
+          <!-- Paragraf 2: Ucapan terima kasih -->
+          <p>
+            Terima kasih sudah selalu menemani di setiap prosesnya baik saat sibuk nugas, capek setelah aktivitas kampus, maupun di momen-momen sederhana kayak ngopi santai di Kopken dan jalan berdua. Terima kasih juga sudah jadi tempat pulang paling nyaman dan alasan di balik banyak tawa di tahun ini.
+          </p>
+
+          <!-- Paragraf 3: Harapan untuk tahun berikutnya -->
+          <p>
+            Semoga di tahun-tahun berikutnya kita terus tumbuh bareng, saling menguatkan dalam mengejar mimpi masing-masing di babak baru ini, dan menulis lebih banyak lagi cerita indah yang suatu hari nanti bakal kita lihat kembali sambil tersenyum.
+          </p>
+        </div>
+
+        <div class="closing-signoff">
+          <span class="closing-date">Desember 2026 &amp; Selamanya</span>
+          <span class="closing-author">Dengan sayang, Nashir</span>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Footer Halaman -->
+  <footer>
+    Dibuat khusus untuk menyimpan setiap momen kita.
+  </footer>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Kembali ke atas">&uarr; Atas</button>
+
+  <!-- Modal Lightbox: Muncul saat salah satu kartu foto atau video diklik -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Tutup">&times;</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+        <video id="lightbox-video" controls playsinline></video>
+      </div>
+      <div class="lightbox-body">
+        <div>
+          <p id="lightbox-month" class="lightbox-month"></p>
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" id="lb-prev" class="lb-nav-btn">&larr; Sebelumnya</button>
+          <span id="lb-counter" class="lb-counter">1 / 48</span>
+          <button type="button" id="lb-next" class="lb-nav-btn">Berikutnya &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PENGHITUNG WAKTU BERSAMA (LIVE TIMER)
+    // Menghitung selisih waktu nyata sejak 08 Mei 2025 dalam Hari, Jam, Menit, Detik
+    // =========================================================================
+    const startDate = new Date('2025-05-08T00:00:00').getTime();
+
+    function updateTimer() {
+      const diff = Math.max(0, Date.now() - startDate);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff / 3600000) % 24);
+      const minutes = Math.floor((diff / 60000) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = days.toLocaleString('id-ID');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // Jalankan langsung saat halaman dimuat, lalu perbarui setiap 1 detik
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // =========================================================================
+    // 2. FILTER BULAN PADA BILAH NAVIGASI STICKY
+    // Menyaring tampilan agar hanya menampilkan bulan yang diklik atau semua bulan
+    // =========================================================================
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const monthSections = document.querySelectorAll('.month-section');
+    let activeFilter = 'all';
+
+    // Menandai tombol navigasi mana yang sedang aktif
+    function setActiveNav(target) {
+      navButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.target === target);
+      });
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        activeFilter = target;
+        setActiveNav(target);
+
+        // Tampilkan bagian bulan yang cocok dengan filter dan sembunyikan sisanya
+        monthSections.forEach((section) => {
+          const match = target === 'all' || section.id === target;
+          section.classList.toggle('is-hidden', !match);
+          if (match) section.classList.add('is-visible');
+        });
+
+        // Gulir halus ke area navigasi atau ke bab bulan yang dipilih
+        const firstVisible = target === 'all'
+          ? document.querySelector('.month-nav')
+          : document.getElementById(target);
+
+        if (firstVisible) {
+          firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // =========================================================================
+    // 3. ANIMASI SCROLL REVEAL (INTERSECTION OBSERVER)
+    // Memunculkan setiap bab bulan secara halus saat memasuki area pandang layar
+    // =========================================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    monthSections.forEach((section) => revealObserver.observe(section));
+
+    // =========================================================================
+    // 4. SCROLLSPY NAVIGASI & TOMBOL KEMBALI KE ATAS
+    // Memperbarui tombol bulan aktif otomatis saat di-scroll & memunculkan tombol Atas
+    // =========================================================================
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      // Tampilkan tombol "Kembali ke atas" jika layar sudah digulir lebih dari 480px
+      backToTopBtn.classList.toggle('show', window.scrollY > 480);
+
+      // Scrollspy hanya berjalan ketika filter dalam mode "Semua"
+      if (activeFilter !== 'all') return;
+
+      let currentId = 'all';
+      const offset = 140;
+
+      monthSections.forEach((section) => {
+        if (window.scrollY + offset >= section.offsetTop) {
+          currentId = section.id;
+        }
+      });
+
+      setActiveNav(currentId);
+    }, { passive: true });
+
+    // Aksi klik untuk menggulir mulus kembali ke puncak halaman
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // =========================================================================
+    // 5. GALERI LIGHTBOX INTERAKTIF (MENDUKUNG FOTO & VIDEO)
+    // Menampilkan media ukuran penuh, cerita di baliknya, serta navigasi Prev/Next
+    // =========================================================================
+    const photoCards = Array.from(document.querySelectorAll('.photo-card'));
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxVideo = document.getElementById('lightbox-video');
+    const lightboxMonth = document.getElementById('lightbox-month');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lbCounter = document.getElementById('lb-counter');
+    let currentIndex = 0;
+
+    // Mengisi data foto/video, judul bulan, cerita, dan nomor urut ke dalam modal Lightbox
+    function renderLightbox(index) {
+      currentIndex = (index + photoCards.length) % photoCards.length;
+      const card = photoCards[currentIndex];
+      const img = card.querySelector('img');
+      const video = card.querySelector('video');
+      const label = card.querySelector('.photo-label');
+      const parentMonth = card.closest('.month-section');
+
+      // Hentikan video sebelumnya jika berpindah slide
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+
+      if (video) {
+        lightboxImg.style.display = 'none';
+        lightboxVideo.style.display = 'block';
+        lightboxVideo.src = video.src;
+        lightboxVideo.play();
+      } else if (img) {
+        lightboxVideo.style.display = 'none';
+        lightboxImg.style.display = 'block';
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+      }
+
+      lightboxMonth.textContent = parentMonth ? parentMonth.dataset.monthLabel : '';
+      lightboxTitle.textContent = label ? label.textContent : (img ? img.alt : 'Kenangan');
+      lightboxCaption.textContent = card.dataset.caption || '';
+      lbCounter.textContent = `${currentIndex + 1} / ${photoCards.length}`;
+    }
+
+    // Membuka jendela Lightbox pada indeks kartu tertentu
+    function openLightbox(index) {
+      renderLightbox(index);
+      lightbox.classList.add('open');
+    }
+
+    // Menutup jendela Lightbox dan menghentikan video jika sedang diputar
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+    }
+
+    // Pasang event klik pada ke-48 kartu media
+    photoCards.forEach((card, index) => {
+      card.addEventListener('click', () => openLightbox(index));
+    });
+
+    // Tombol navigasi Sebelumnya, Berikutnya, dan Tutup di dalam Lightbox
+    document.getElementById('lb-prev').addEventListener('click', () => renderLightbox(currentIndex - 1));
+    document.getElementById('lb-next').addEventListener('click', () => renderLightbox(currentIndex + 1));
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+
+    // Tutup Lightbox jika area latar gelap di luar kotak diklik
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Dukungan pintasan keyboard (Escape untuk tutup, Panah Kiri/Kanan untuk ganti media)
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') renderLightbox(currentIndex - 1);
+      if (e.key === 'ArrowRight') renderLightbox(currentIndex + 1);
+    });
+  </script>
+</body>
+</html>
